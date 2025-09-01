@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guinex™ - Carte Giornaliere</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #0b0c2a;
+      min-height: 100vh;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card-custom {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-img-container {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #ddd;
+    }
+
+    .card-img-container img {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+      display: block;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .price-info {
+      margin-top: 10px;
+    }
+
+    .message {
+      font-weight: bold;
+    }
+
+    .stats {
+      margin-top: 15px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .progress {
+      height: 18px;
+      margin-bottom: 10px;
+      background-color: #e9ecef;
+    }
+
+    .progress-bar-attack {
+      background-color: #dc3545; 
+    }
+
+    .progress-bar-defense {
+      background-color: #0d6efd; 
+    }
+
+    .progress-bar-magic {
+      background-color: #198754; 
+    }
+    .card-title,
+.card-text {
+  text-align: center;
+}.gold-frame {
+  position: relative;
+  border: 6px double gold;
+  border-radius: 20px;
+  padding: 30px;
+  background: linear-gradient(145deg, rgba(11,12,42,0.95), rgba(35,22,60,0.95));
+  box-shadow: 0 0 15px 3px gold;
+  animation: goldenGlow 3s ease-in-out infinite alternate;
+  box-sizing: border-box;
+  overflow: visible; 
+}
+
+
+.gold-frame::before,
+.gold-frame::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 5px solid gold;
+  pointer-events: none;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.gold-frame::before {
+  top: -5px;
+  left: -5px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 20px;
+}
+
+.gold-frame::after {
+  bottom: -5px;
+  right: -5px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 20px;
+}
+
+@keyframes goldenGlow {
+  0% {
+    box-shadow: 0 0 10px gold;
+  }
+  100% {
+    box-shadow: 0 0 25px 5px gold;
+  }
+}
+.title-fantasy {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #e0e0e0; /* grigio chiaro */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  letter-spacing: 2px;
+  font-style: normal;
+}
+.original-price {
+  text-decoration: line-through;
+  color: #888;
+}
+  </style>
+</head>
+<body>
+
+  
+<div class="container">
+<h2 class="title-fantasy">Guinex™ - Carte Giornaliere</h2>
+
+
+  <div class="gold-frame p-4">
+    <div class="row" id="cardsContainer">
+    </div>
+  </div>
+</div>
+
+  <div class="modal fade" id="compraModal" tabindex="-1" aria-labelledby="compraModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="compraForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="compraModalLabel">Compra Carta</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <div id="selectedCardName" class="mb-3 fw-bold"></div>
+            <div class="mb-3">
+              <label for="nomeCliente" class="form-label">Nome</label>
+              <input type="text" class="form-control" id="nomeCliente" required>
+            </div>
+            <div class="mb-3">
+              <label for="indirizzoCliente" class="form-label">Indirizzo</label>
+              <input type="text" class="form-control" id="indirizzoCliente" required>
+            </div>
+            <div class="mb-3">
+              <label for="telefonoCliente" class="form-label">Telefono</label>
+              <input type="tel" class="form-control" id="telefonoCliente" required>
+            </div>
+            <div class="alert alert-info">
+              Pagamento: <strong>Pagamento alla consegna (contrassegno)</strong>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Conferma Acquisto</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const cards = [
+      {
+        name: "Ghostan - Luce Infuocata",
+        description: "Assalitore Draconico di prima linea, forgiato nel magma del Kutron",
+        image: "img/8.png",
+        price: 25.00,
+        discount: 55,
+        stats: { attack: 100, defense: 40, magic: 60 }
+      },
+      {
+        name: "Shiniguci",
+        description: "Ninja Impostore al servizio della casata Komoto",
+        image: "img/7.png",
+        price: 18.00,
+        discount: 30,
+        stats: { attack: 54, defense: 100, magic: 31 }
+      },
+      {
+        name: "Andrea - Black Maggo",
+        description: "Incantatore Oscuro, arrabbiato con gli Evocatori.",
+        image: "img/2.png",
+        price: 22.00,
+        discount: 10,
+        stats: { attack: 40, defense: 30, magic: 100 }
+      },
+      {
+        name: "Cavaliere della Luce",
+        description: "Cavaliere Imperiale al servizio del Papa",
+        image: "img/3.png",
+        price: 20.00,
+        discount: 45,
+        stats: { attack: 60, defense: 85, magic: 25 }
+      },
+      {
+        name: "Elfo Arcano",
+        description: "Elfo immortale. Avrà almeno settantacinquemila anni",
+        image: "img/4.png",
+        price: 19.50,
+        discount: 15,
+        stats: { attack: 65, defense: 40, magic: 70 }
+      },
+      {
+        name: "Golem di Pietra",
+        description: "Morde solo se innaffiato",
+        image: "img/5.png",
+        price: 30.00,
+        discount: 50,
+        stats: { attack: 40, defense: 100, magic: 10 }
+      },
+      {
+        name: "Strega del Vento",
+        description: "La prima donna emancipata della Spagna.",
+        image: "img/6.png",
+        price: 23.00,
+        discount: 25,
+        stats: { attack: 50, defense: 35, magic: 100 }
+      },
+      {
+        name: "Catonix",
+        description: "Fratello maggiore di Shiniguci.",
+        image: "img/1.png",
+        price: 17.00,
+        discount: 5,
+        stats: { attack: 75, defense: 40, magic: 40 }
+      },
+      {
+        name: "Drago di Ghiaccio",
+        description: "L'acerrimo nemico di Ghostan - Luce Infuocata",
+        image: "img/9.png",
+        price: 27.00,
+        discount: 60,
+        stats: { attack: 85, defense: 50, magic: 70 }
+      }
+    ];
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    let compraModal = new bootstrap.Modal(document.getElementById('compraModal'));
+    let cartaSeleccionata = null;
+
+    function creaCardHTML(card, index) {
+      const prezzoScontato = card.price - (card.price * card.discount / 100);
+      let message = "";
+      let colorClass = "";
+
+      if (card.discount >= 50) {
+        message = "Grande Disponibilità";
+        colorClass = "text-success";
+      } else if (card.discount >= 20 && card.discount < 50) {
+        message = "Esaurimento Scorte";
+        colorClass = "text-warning";
+      } else {
+        message = "Ultimissime ";
+        colorClass = "text-danger";
+      }
+
+
+      const imgHTML = card.image
+        ? `<div class="card-img-container"><img src="${card.image}" alt="${card.name}"></div>`
+        : `<div class="card-img-container">Immagine qui</div>`;
+
+      return `
+      <div class="col-md-4 d-flex">
+        <div class="card card-custom w-100">
+          ${imgHTML}
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${card.name}</h5>
+            <p class="card-text">${card.description}</p>
+
+            <div class="stats mt-auto">
+              <div class="mb-2">
+                <div class="stat-label">Attacco</div>
+                <div class="progress">
+                  <div class="progress-bar progress-bar-attack" role="progressbar" style="width: ${card.stats.attack}%" aria-valuenow="${card.stats.attack}" aria-valuemin="0" aria-valuemax="100">${card.stats.attack}</div>
+                </div>
+              </div>
+              <div class="mb-2">
+                <div class="stat-label">Difesa</div>
+                <div class="progress">
+                  <div class="progress-bar progress-bar-defense" role="progressbar" style="width: ${card.stats.defense}%" aria-valuenow="${card.stats.defense}" aria-valuemin="0" aria-valuemax="100">${card.stats.defense}</div>
+                </div>
+              </div>
+              <div class="mb-2">
+                <div class="stat-label">Magia</div>
+                <div class="progress">
+                  <div class="progress-bar progress-bar-magic" role="progressbar" style="width: ${card.stats.magic}%" aria-valuenow="${card.stats.magic}" aria-valuemin="0" aria-valuemax="100">${card.stats.magic}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="price-info mt-3">
+              <p class="original-price">Prezzo originale: €${card.price.toFixed(2)}</p>
+              <p>Percentuale di sconto: ${card.discount}%</p>
+              <p class="${colorClass} message">Prezzo finale: €${prezzoScontato.toFixed(2)} - ${message}</p>
+            </div>
+            <button class="btn btn-primary w-100 mt-2" onclick="compraCarta(${index})">Spendi?</button>
+          </div>
+        </div>
+      </div>
+      `;
+    }
+
+    function renderCards() {
+      let html = "";
+      cards.forEach((card, i) => {
+        html += creaCardHTML(card, i);
+      });
+      cardsContainer.innerHTML = html;
+    }
+
+    function compraCarta(index) {
+      cartaSeleccionata = cards[index];
+      document.getElementById('selectedCardName').textContent = `Acquisto: ${cartaSeleccionata.name}`;
+      document.getElementById('compraForm').reset();
+      compraModal.show();
+    }
+
+    document.getElementById('compraForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nomeCliente').value.trim();
+      const indirizzo = document.getElementById('indirizzoCliente').value.trim();
+      const telefono = document.getElementById('telefonoCliente').value.trim();
+
+      if (!nome || !indirizzo || !telefono) {
+        alert("Per favore, compila tutti i campi.");
+        return;
+      }
+
+      alert(`Grazie per l'acquisto della carta "${cartaSeleccionata.name}", ${nome}!\nRiceverai la spedizione a: ${indirizzo}\nContatteremo al numero: ${telefono}`);
+
+      compraModal.hide();
+    });
+
+    renderCards();
+  </script>
+
+</body>
+</html>
